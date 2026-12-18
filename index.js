@@ -150,8 +150,10 @@ let registration = null;
 /** Reads this extension's saved settings, filling in defaults. */
 function getSettings() {
     const { extensionSettings } = SillyTavern.getContext();
-    extensionSettings[SETTINGS_KEY] = { ...DEFAULT_SETTINGS, ...extensionSettings[SETTINGS_KEY] };
-    return extensionSettings[SETTINGS_KEY];
+    // Keep the same object: the inputs hold a reference to it.
+    const saved = extensionSettings[SETTINGS_KEY] ??= {};
+    Object.assign(saved, { ...DEFAULT_SETTINGS, ...saved });
+    return saved;
 }
 
 /** Whether this provider is the connection that is selected right now. For the interface only, see onRequestReady(). */
